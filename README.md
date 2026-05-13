@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # SmartChat Microservices
 
 This project is a Cloud-Native refactor of the original SmartChat application, transforming a modular monolith into a distributed microservices architecture.
@@ -41,3 +42,6 @@ The system is divided into five specialized services and a central API Gateway:
 
 ---
 *Last Updated: 2026-05-07*
+=======
+# chat-app-repo
+>>>>>>> 39db570a60a8cd7397e6f815b04f3822ab49555b
