@@ -1,0 +1,44 @@
+### SmartChat API Testing (REST Client)
+@baseUrl = http://localhost:5000/api
+@token = YOUR_JWT_TOKEN_HERE
+
+### 1. REGISTER
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "testuser",
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### 2. LOGIN
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "test@example.com",
+  "password": "password123"
+}
+
+### 3. SEARCH USERS
+GET {{baseUrl}}/auth/users?q=test
+Authorization: Bearer {{token}}
+
+### 4. LIST CONVERSATIONS
+GET {{baseUrl}}/chat/conversations
+Authorization: Bearer {{token}}
+
+### 5. TRANSLATE MESSAGE
+POST {{baseUrl}}/translation
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "Hello, how are you today?",
+  "targetLanguage": "fr"
+}
+
+### 6. HEALTH CHECK (GATEWAY)
+GET http://localhost:5000/health

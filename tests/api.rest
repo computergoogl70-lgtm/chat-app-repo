@@ -1,0 +1,128 @@
+### SmartChat 1-to-1 Cloud Native Dashboard
+@baseUrl = http://localhost:5000/api
+@gatewayUrl = http://localhost:5000
+@authUrl = http://localhost:5001
+@chatUrl = http://localhost:5002
+@aiUrl = http://localhost:5003
+@realtimeUrl = http://localhost:5004
+
+### --- HEALTH CHECKS ---
+
+### Gateway Health
+GET {{gatewayUrl}}/health
+
+### Auth Service Health
+GET {{authUrl}}/health
+
+### Chat Service Health
+GET {{chatUrl}}/health
+
+### AI Service Health
+GET {{aiUrl}}/health
+
+### Realtime Service Health
+GET {{realtimeUrl}}/health
+
+
+### --- SWAGGER DOCUMENTATION ---
+
+### Gateway Docs
+# Open in browser: http://localhost:5000/api/docs
+
+### Auth Docs
+# Open in browser: http://localhost:5001/api-docs
+
+### Chat Docs
+# Open in browser: http://localhost:5002/api-docs
+
+### Realtime Docs
+# Open in browser: http://localhost:5004/api-docs
+
+
+### --- AUTHENTICATION ---
+
+### Register a new user
+# @name register
+POST {{baseUrl}}/auth/register
+Content-Type: application/json
+
+{
+  "username": "alice",
+  "email": "alice@example.com",
+  "password": "password123"
+}
+
+### Login
+# @name login
+POST {{baseUrl}}/auth/login
+Content-Type: application/json
+
+{
+  "email": "alice@example.com",
+  "password": "password123"
+}
+
+### Capture Token
+@token = {{login.response.body.token}}
+
+### Get My Profile
+GET {{baseUrl}}/auth/me
+Authorization: Bearer {{token}}
+
+
+### --- CHAT OPERATIONS ---
+
+### Search Users
+GET {{baseUrl}}/auth/users?q=alice
+Authorization: Bearer {{token}}
+
+### List Conversations
+GET {{baseUrl}}/chat/conversations
+Authorization: Bearer {{token}}
+
+### Send Message
+# @name sendMessage
+POST {{baseUrl}}/chat/messages
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "conversationId": "69fc8ecba26ca22e6f8caac8",
+  "content": "Hello! This is an orchestrated message."
+}
+
+
+### --- AI ORCHESTRATION (via Chat Service) ---
+
+### Suggest Reply
+POST {{baseUrl}}/ai/suggest
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "messages": [
+    { "role": "user", "content": "How was your day?" }
+  ]
+}
+
+### Translate
+POST {{baseUrl}}/ai/translate
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "text": "Hello, how are you?",
+  "targetLanguage": "French"
+}
+
+### Summarize
+POST {{baseUrl}}/ai/summarize
+Authorization: Bearer {{token}}
+Content-Type: application/json
+
+{
+  "messages": [
+    { "role": "user", "content": "Let's meet at 5pm." },
+    { "role": "assistant", "content": "Sure, see you then!" }
+  ]
+}

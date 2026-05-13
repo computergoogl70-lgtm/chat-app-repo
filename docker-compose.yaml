@@ -1,0 +1,98 @@
+services:
+  # --- Infrastructure ---
+  mongodb:
+    image: mongo:latest
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+
+  rabbitmq:
+    image: rabbitmq:3-management
+    ports:
+      - "5672:5672"
+      - "15672:15672"
+
+  # --- Backend Services ---
+  api-gateway:
+    build:
+      context: ./backend
+      dockerfile: api-gateway/Dockerfile
+    environment:
+      - PORT=5000
+      - JWT_SECRET=your_jwt_secret_key_here
+      - AUTH_SERVICE_URL=http://auth-service:5001
+      - CHAT_SERVICE_URL=http://chat-service:5002
+      - AI_SERVICE_URL=http://translation-service:5003
+      - REALTIME_SERVICE_URL=http://realtime-service:5004
+    ports:
+      - "5000:5000"
+    depends_on:
+      - auth-service
+      - chat-service
+      - realtime-service
+
+  auth-service:
+    build:
+      context: ./backend
+      dockerfile: auth-service/Dockerfile
+    environment:
+      - PORT=5001
+      - MONGODB_URI=mongodb://mongodb:27017/smartchat_auth
+      - JWT_SECRET=your_jwt_secret_key_here
+      - RABBITMQ_URL=amqp://rabbitmq
+    depends_on:
+      - mongodb
+      - rabbitmq
+
+  chat-service:
+    build:
+      context: ./backend
+      dockerfile: chat-service/Dockerfile
+    environment:
+      - PORT=5002
+      - MONGODB_URI=mongodb://mongodb:27017/smartchat_chat
+      - JWT_SECRET=your_jwt_secret_key_here
+      - RABBITMQ_URL=amqp://rabbitmq
+    depends_on:
+      - mongodb
+      - rabbitmq
+
+  translation-service:
+    build:
+      context: ./backend
+      dockerfile: translation-service/Dockerfile
+    environment:
+      - PORT=5003
+      - RABBITMQ_URL=amqp://rabbitmq
+      - GOOGLE_TRANSLATE_API_KEY=${GOOGLE_TRANSLATE_API_KEY}
+    depends_on:
+      - rabbitmq
+
+  realtime-service:
+    build:
+      context: ./backend
+      dockerfile: realtime-service/Dockerfile
+    environment:
+      - PORT=5004
+      - JWT_SECRET=your_jwt_secret_key_here
+      - RABBITMQ_URL=amqp://rabbitmq
+    ports:
+      - "5004:5004"
+    depends_on:
+      - rabbitmq
+
+  # --- Frontend ---
+  frontend:
+    build:
+      context: ./frontend2
+      dockerfile: Dockerfile
+    ports:
+      - "80:80"
+    environment:
+      - REACT_APP_API_URL=http://localhost:5000/api
+    depends_on:
+      - api-gateway
+
+volumes:
+  mongodb_data:

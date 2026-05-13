@@ -1,0 +1,20 @@
+{
+  "name": "ai-service",
+  "version": "1.0.0",
+  "description": "AI-powered messaging features for SmartChat",
+  "main": "index.js",
+  "scripts": {
+    "start": "node index.js",
+    "dev": "nodemon index.js"
+  },
+  "dependencies": {
+    "amqplib": "^0.10.9",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.21.0",
+    "openai": "^4.61.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.4"
+  }
+}

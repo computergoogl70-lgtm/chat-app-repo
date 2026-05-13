@@ -1,0 +1,22 @@
+{
+  "name": "smartchat-backend-root",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Root workspace for SmartChat microservices",
+  "workspaces": [
+    "api-gateway",
+    "auth-service",
+    "chat-service",
+    "translation-service",
+    "realtime-service"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -p \"[{name}]\" -n \"GATEWAY,AUTH,CHAT,TRANSLATION,REALTIME\" -c \"cyan,yellow,green,magenta,blue\" \"node --env-file=api-gateway/.env api-gateway/index.js\" \"node --env-file=auth-service/.env auth-service/index.js\" \"node --env-file=chat-service/.env chat-service/index.js\" \"node --env-file=translation-service/.env translation-service/index.js\" \"node --env-file=realtime-service/.env realtime-service/index.js\"",
+    "start": "concurrently -k -p \"[{name}]\" -n \"GATEWAY,AUTH,CHAT,TRANSLATION,REALTIME\" -c \"cyan,yellow,green,magenta,blue\" \"node --env-file=api-gateway/.env api-gateway/index.js\" \"node --env-file=auth-service/.env auth-service/index.js\" \"node --env-file=chat-service/.env chat-service/index.js\" \"node --env-file=translation-service/.env translation-service/index.js\" \"node --env-file=realtime-service/.env realtime-service/index.js\"",
+    "install-all": "npm install"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "nodemon": "^3.1.14"
+  }
+}
